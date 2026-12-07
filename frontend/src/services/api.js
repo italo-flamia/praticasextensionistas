@@ -5,7 +5,11 @@ const rawApiUrl =
         .replace(/\/+$/, "")
     : "";
 
-export const API_BASE_URL = rawApiUrl || "http://localhost:3001";
+const isLocalhostUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(rawApiUrl);
+const isRemoteBrowser =
+  typeof window !== "undefined" && !/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+
+export const API_BASE_URL = isRemoteBrowser && isLocalhostUrl ? "" : rawApiUrl;
 
 const SESSION_KEY = "collab_travel_session_v2";
 
