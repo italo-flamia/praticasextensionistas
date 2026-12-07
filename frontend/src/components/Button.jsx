@@ -6,41 +6,38 @@ export default function Button({
   onClick,
   disabled,
   style,
+  className = "",
   fullWidth,
+  ...rest
 }) {
-  const base = {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    borderRadius: 12,
-    fontWeight: 600,
-    fontSize: size === "sm" ? 13 : 15,
-    padding: size === "sm" ? "8px 12px" : "12px 16px",
-    minHeight: size === "sm" ? 36 : 46,
-    border: "1px solid transparent",
-    cursor: disabled ? "not-allowed" : "pointer",
-    opacity: disabled ? 0.55 : 1,
-    transition: "transform .05s ease, background .15s ease, border-color .15s ease",
-    width: fullWidth ? "100%" : undefined,
-    letterSpacing: "-0.005em",
+  const sizeClasses =
+    size === "sm"
+      ? "min-h-[36px] px-3 py-2 text-[13px]"
+      : "min-h-[46px] px-4 py-3 text-[15px]";
+
+  const variantClasses = {
+    primary:
+      "border-transparent bg-[var(--primary)] text-[var(--primary-foreground)] hover:enabled:bg-[#0d655e] active:enabled:scale-[0.99]",
+    secondary:
+      "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:enabled:border-[#d1d5db] hover:enabled:bg-[#f9fafb] active:enabled:scale-[0.99]",
+    ghost:
+      "border-transparent bg-transparent text-[var(--text)] hover:enabled:bg-[#f3f4f6] active:enabled:scale-[0.99]",
+    danger:
+      "border-transparent bg-[#fee2e2] text-[#991b1b] hover:enabled:bg-[#fecaca] active:enabled:scale-[0.99]",
   };
-  const variants = {
-    primary: { background: "var(--primary)", color: "var(--primary-foreground)" },
-    secondary: {
-      background: "var(--surface)",
-      color: "var(--text)",
-      border: "1px solid var(--border)",
-    },
-    ghost: { background: "transparent", color: "var(--text)" },
-    danger: { background: "#fee2e2", color: "#991b1b" },
-  };
+
   return (
     <button
       type={type}
       onClick={onClick}
       disabled={disabled}
-      style={{ ...base, ...variants[variant], ...style }}
+      style={style}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl border font-semibold tracking-[-0.005em] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/35 ${
+        disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer"
+      } ${fullWidth ? "w-full" : ""} ${sizeClasses} ${
+        variantClasses[variant] || variantClasses.primary
+      } ${className}`}
+      {...rest}
     >
       {children}
     </button>

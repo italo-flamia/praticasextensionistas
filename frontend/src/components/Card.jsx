@@ -1,17 +1,15 @@
-export default function Card({ children, onClick, style, interactive }) {
+export default function Card({ children, onClick, style, interactive, className = "" }) {
+  const isClickable = Boolean(interactive || onClick);
+
   return (
     <div
       onClick={onClick}
-      style={{
-        background: "var(--surface)",
-        border: "1px solid var(--border)",
-        borderRadius: 16,
-        padding: 16,
-        boxShadow: "0 1px 2px rgba(17,24,39,0.04)",
-        cursor: interactive || onClick ? "pointer" : "default",
-        transition: "border-color .15s ease, transform .05s ease",
-        ...style,
-      }}
+      style={style}
+      className={`rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition-all duration-150 ${
+        isClickable
+          ? "cursor-pointer hover:border-[#cbd5e1] hover:shadow-[0_6px_18px_rgba(17,24,39,0.06)] active:scale-[0.995]"
+          : "cursor-default"
+      } ${className}`}
     >
       {children}
     </div>

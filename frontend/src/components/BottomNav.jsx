@@ -12,28 +12,15 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Menu principal"
+      className="fixed inset-x-0 bottom-0 z-20 flex justify-center border-t border-[var(--border)] bg-[rgba(246,247,249,0.92)] backdrop-blur-md backdrop-saturate-150 md:hidden"
       style={{
-        position: "fixed",
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: 20,
-        display: "flex",
-        justifyContent: "center",
         padding: "8px 14px calc(8px + env(safe-area-inset-bottom))",
-        background: "rgba(246,247,249,0.92)",
-        borderTop: "1px solid var(--border)",
-        backdropFilter: "saturate(180%) blur(12px)",
-        WebkitBackdropFilter: "saturate(180%) blur(12px)",
       }}
     >
       <div
+        className="grid w-full max-w-[500px] gap-2"
         style={{
-          width: "100%",
-          maxWidth: 500,
-          display: "grid",
           gridTemplateColumns: `repeat(${items.length}, 1fr)`,
-          gap: 8,
         }}
       >
         {items.map((item) => {
@@ -44,20 +31,11 @@ export default function BottomNav() {
             <Link
               key={item.to}
               to={item.to}
-              style={{
-                minHeight: 46,
-                borderRadius: 14,
-                textDecoration: "none",
-                color: active ? "var(--primary)" : "var(--muted)",
-                background: active ? "var(--accent-soft)" : "transparent",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 3,
-                fontSize: 11.5,
-                fontWeight: 700,
-              }}
+              className={`flex min-h-[46px] flex-col items-center justify-center gap-[3px] rounded-[14px] text-[11.5px] font-bold no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/35 ${
+                active
+                  ? "bg-[var(--accent-soft)] text-[var(--primary)]"
+                  : "bg-transparent text-[var(--muted)] hover:bg-[#e5e7eb]/50 hover:text-[var(--text)]"
+              }`}
             >
               <Icon size={18} strokeWidth={2.3} />
               <span>{item.label}</span>

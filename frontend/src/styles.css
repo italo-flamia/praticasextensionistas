@@ -38,6 +38,7 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--text);
+  overflow-x: clip;
   font-family:
     "Inter",
     ui-sans-serif,
@@ -58,4 +59,35 @@ input,
 select,
 textarea {
   font-family: inherit;
+}
+
+@keyframes ct-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ct-slide {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ct-scale {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
