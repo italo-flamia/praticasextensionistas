@@ -7,38 +7,23 @@ import { formatDate } from "@/utils/formatDate";
 
 export default function ExpenseCard({ expense, onEdit }) {
   return (
-    <Card style={{ padding: 14 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
-        <div style={{ minWidth: 0, flex: 1 }}>
-          <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 4 }}>
+    <Card className="h-full p-3.5 md:p-4">
+      <div className="flex h-full items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="mb-1.5 flex flex-wrap items-center gap-2">
             <Badge tone="primary">{expense.categoria_despesa}</Badge>
-            <span style={{ fontSize: 12, color: "var(--muted)" }}>{formatDate(expense.data_despesa)}</span>
+            <span className="text-xs text-[var(--muted)]">{formatDate(expense.data_despesa)}</span>
           </div>
-          <div
-            style={{
-              fontWeight: 600,
-              fontSize: 14.5,
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
-            }}
-          >
+          <div className="truncate text-[14.5px] font-semibold text-[var(--text)] md:text-[15px]">
             {expense.descricao_despesa}
           </div>
-          <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>
-            Pago por <strong style={{ color: "var(--text)" }}>{expense._pagador_nome}</strong> · reg. {expense._registrado_nome}
+          <div className="mt-1 text-xs text-[var(--muted)]">
+            Pago por <strong className="text-[var(--text)]">{expense._pagador_nome}</strong> · reg.{" "}
+            {expense._registrado_nome}
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8 }}>
-          <div
-            style={{
-              fontSize: 16,
-              fontWeight: 700,
-              color: "var(--text)",
-              whiteSpace: "nowrap",
-              letterSpacing: "-0.01em",
-            }}
-          >
+        <div className="flex shrink-0 flex-col items-end justify-between gap-2">
+          <div className="whitespace-nowrap text-base font-bold tracking-[-0.01em] text-[var(--text)] md:text-[17px]">
             {formatCurrency(expense.valor_despesa)}
           </div>
           {onEdit ? (

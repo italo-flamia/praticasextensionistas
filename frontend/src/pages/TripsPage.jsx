@@ -99,40 +99,27 @@ export default function TripsPage() {
         subtitle={`Ola, ${String(user.nome_usuario || "usuario").split(" ")[0]}`}
         right={
           <button
+            type="button"
             onClick={handleLogout}
-            style={{
-              background: "transparent",
-              border: "none",
-              color: "var(--muted)",
-              fontSize: 12,
-              cursor: "pointer",
-              padding: 6,
-            }}
+            className="cursor-pointer rounded-lg border-0 bg-transparent px-2 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:bg-[#e5e7eb]/60 hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/35 md:hidden"
           >
             Sair
           </button>
         }
       />
 
-      <div style={{ padding: "16px 16px 20px" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-          <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, letterSpacing: "-0.02em" }}>Suas viagens</h2>
+      <main className="mx-auto w-full max-w-6xl px-4 pt-4 pb-6 md:px-6 md:py-7 lg:px-8">
+        <div className="mb-3.5 flex items-center justify-between gap-3 md:mb-6">
+          <h2 className="m-0 text-xl font-bold tracking-[-0.02em] text-[var(--text)] md:text-2xl">
+            Suas viagens
+          </h2>
           <Button size="sm" onClick={() => setOpen(true)}>
             + Nova
           </Button>
         </div>
 
         {error && (
-          <div
-            style={{
-              background: "#fef2f2",
-              color: "#991b1b",
-              padding: "10px 12px",
-              borderRadius: 10,
-              fontSize: 13,
-              marginBottom: 12,
-            }}
-          >
+          <div className="mb-3 rounded-[10px] bg-[#fef2f2] px-3 py-2.5 text-[13px] text-[#991b1b] md:mb-4">
             {error}
           </div>
         )}
@@ -146,7 +133,7 @@ export default function TripsPage() {
             action={<Button onClick={() => setOpen(true)}>Nova viagem</Button>}
           />
         ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3 xl:gap-5">
             {trips.map((trip) => (
               <TripCard
                 key={trip.id_viagem}
@@ -158,8 +145,7 @@ export default function TripsPage() {
             ))}
           </div>
         )}
-
-      </div>
+      </main>
 
       <Modal open={open} onClose={() => setOpen(false)} title="Nova viagem">
         <form onSubmit={submit}>
@@ -181,7 +167,7 @@ export default function TripsPage() {
               </option>
             ))}
           </Select>
-          <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+          <div className="mt-2 flex gap-2">
             <Button variant="secondary" fullWidth onClick={() => setOpen(false)}>
               Cancelar
             </Button>

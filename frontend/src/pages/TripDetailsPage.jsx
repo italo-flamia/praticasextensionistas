@@ -112,7 +112,7 @@ export default function TripDetailsPage() {
     return (
       <MobileOnlyLayout>
         <Header title="Viagem" left={<BackButton onClick={() => navigate({ to: "/viagens" })} />} />
-        <div style={{ padding: 20 }}>
+        <div className="mx-auto w-full max-w-6xl p-5 md:px-6 lg:px-8">
           <EmptyState
             title={loading ? "Carregando viagem" : "Viagem não encontrada"}
             description={loading ? "Aguarde enquanto buscamos os dados." : "Ela pode ter sido removida."}
@@ -130,148 +130,147 @@ export default function TripDetailsPage() {
         right={<Badge status={trip.status} />}
       />
 
-      <div style={{ padding: "14px 16px 16px" }}>
-        <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginBottom: 12 }}>
-          <Button size="sm" variant="secondary" onClick={() => setTripModalOpen(true)}>
-            Editar viagem
-          </Button>
-          <Button size="sm" onClick={openSummaryModal} disabled={summaryLoading}>
-            {trip.status === "Finalizada" ? "Ver resumo" : "Encerrar viagem"}
-          </Button>
-        </div>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 8,
-            marginBottom: 16,
-          }}
-        >
-          <Summary label="Participantes" value={participants.length} />
-          <Summary label="Votações" value={polls.length} />
-          <Summary label="Despesas" value={formatCurrency(total)} strong />
-        </div>
-
-        {error && (
-          <div
-            style={{
-              background: "#fef2f2",
-              color: "#991b1b",
-              padding: "10px 12px",
-              borderRadius: 10,
-              fontSize: 13,
-            }}
-          >
-            {error}
+      <main className="mx-auto w-full max-w-6xl pb-6 md:px-6 md:py-6 lg:px-8">
+        <div className="px-4 pt-3.5 pb-4 md:px-0 md:pt-0 md:pb-6">
+          <div className="mb-3 flex flex-wrap justify-end gap-2 md:mb-5">
+            <Button size="sm" variant="secondary" onClick={() => setTripModalOpen(true)}>
+              Editar viagem
+            </Button>
+            <Button size="sm" onClick={openSummaryModal} disabled={summaryLoading}>
+              {trip.status === "Finalizada" ? "Ver resumo" : "Encerrar viagem"}
+            </Button>
           </div>
-        )}
-      </div>
 
-      <Tabs
-        value={tab}
-        onChange={setTab}
-        tabs={[
-          { value: "participantes", label: "Participantes" },
-          { value: "votacoes", label: "Votações" },
-          { value: "despesas", label: "Despesas" },
-        ]}
-      />
+          <div className="mb-4 grid grid-cols-3 gap-2 md:mb-0 md:gap-4">
+            <Summary label="Participantes" value={participants.length} />
+            <Summary label="Votações" value={polls.length} />
+            <Summary label="Despesas" value={formatCurrency(total)} strong />
+          </div>
 
-      <div style={{ padding: "16px" }}>
-        {tab === "participantes" && (
-          <Section
-            actionLabel="+ Adicionar"
-            onAction={() => setParticipantModalOpen(true)}
-            empty={
-              participants.length === 0 && (
-                <EmptyState
-                  title="Sem participantes adicionais"
-                  description="Adicione pessoas pelo e-mail já cadastrado no sistema."
-                  action={<Button onClick={() => setParticipantModalOpen(true)}>Adicionar participante</Button>}
-                />
-              )
-            }
-          >
-            {participants.map((participant) => (
-              <Card key={participant.id_participante} style={{ padding: 14 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
-                  <div>
-                    <div style={{ fontWeight: 600 }}>{participant.nome_usuario}</div>
-                    <div style={{ fontSize: 12, color: "var(--muted)" }}>{participant.email_usuario}</div>
-                  </div>
-                  <Badge>{participant.funcao_participante}</Badge>
-                </div>
-              </Card>
-            ))}
-          </Section>
-        )}
+          {error && (
+            <div className="mt-3 rounded-[10px] bg-[#fef2f2] px-3 py-2.5 text-[13px] text-[#991b1b] md:mt-4">
+              {error}
+            </div>
+          )}
+        </div>
 
-        {tab === "votacoes" && (
-          <Section
-            actionLabel="+ Adicionar"
-            onAction={() => setPollModalOpen(true)}
-            empty={
-              polls.length === 0 && (
-                <EmptyState
-                  title="Sem votações"
-                  description="Crie uma votação com pelo menos duas opções."
-                  action={<Button onClick={() => setPollModalOpen(true)}>Criar votação</Button>}
-                />
-              )
-            }
-          >
-            {polls.map((poll) => (
-              <Card key={poll.id_votacao} style={{ padding: 14 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
-                  <div style={{ fontWeight: 600 }}>{poll.tipo_votacao}</div>
-                  <div style={{ fontSize: 12, color: "var(--muted)" }}>{formatDate(poll.prazo_votacao)}</div>
-                </div>
-                <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 10 }}>
-                  {poll.permite_multipla ? "Permite múltiplas escolhas" : "Uma escolha por participante"}
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  {poll.opcoes.map((option) => (
-                    <div key={option.id_opcao} style={{ padding: "8px 10px", borderRadius: 10, border: "1px solid var(--border)" }}>
-                      {option.descricao_opcao}
+        <Tabs
+          value={tab}
+          onChange={setTab}
+          tabs={[
+            { value: "participantes", label: "Participantes" },
+            { value: "votacoes", label: "Votações" },
+            { value: "despesas", label: "Despesas" },
+          ]}
+        />
+
+        <div className="p-4 md:px-0 md:pt-5 md:pb-2">
+          {tab === "participantes" && (
+            <Section
+              actionLabel="+ Adicionar"
+              onAction={() => setParticipantModalOpen(true)}
+              gridClassName="grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
+              empty={
+                participants.length === 0 && (
+                  <EmptyState
+                    title="Sem participantes adicionais"
+                    description="Adicione pessoas pelo e-mail já cadastrado no sistema."
+                    action={<Button onClick={() => setParticipantModalOpen(true)}>Adicionar participante</Button>}
+                  />
+                )
+              }
+            >
+              {participants.map((participant) => (
+                <Card key={participant.id_participante} className="h-full p-3.5 md:p-4">
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-semibold text-[var(--text)]">
+                        {participant.nome_usuario}
+                      </div>
+                      <div className="truncate text-xs text-[var(--muted)]">
+                        {participant.email_usuario}
+                      </div>
                     </div>
-                  ))}
-                </div>
-              </Card>
-            ))}
-          </Section>
-        )}
+                    <Badge>{participant.funcao_participante}</Badge>
+                  </div>
+                </Card>
+              ))}
+            </Section>
+          )}
 
-        {tab === "despesas" && (
-          <Section
-            actionLabel="+ Adicionar"
-            onAction={() => {
-              setEditingExpense(null);
-              setExpenseModalOpen(true);
-            }}
-            empty={
-              expenses.length === 0 && (
-                <EmptyState
-                  title="Sem despesas"
-                  description="Registre a primeira despesa da viagem."
-                  action={<Button onClick={() => setExpenseModalOpen(true)}>Adicionar despesa</Button>}
+          {tab === "votacoes" && (
+            <Section
+              actionLabel="+ Adicionar"
+              onAction={() => setPollModalOpen(true)}
+              gridClassName="grid-cols-1 md:grid-cols-2"
+              empty={
+                polls.length === 0 && (
+                  <EmptyState
+                    title="Sem votações"
+                    description="Crie uma votação com pelo menos duas opções."
+                    action={<Button onClick={() => setPollModalOpen(true)}>Criar votação</Button>}
+                  />
+                )
+              }
+            >
+              {polls.map((poll) => (
+                <Card key={poll.id_votacao} className="h-full p-3.5 md:p-4">
+                  <div className="mb-2 flex items-start justify-between gap-2.5">
+                    <div className="font-semibold text-[var(--text)]">{poll.tipo_votacao}</div>
+                    <div className="shrink-0 text-xs text-[var(--muted)]">
+                      {formatDate(poll.prazo_votacao)}
+                    </div>
+                  </div>
+                  <div className="mb-2.5 text-xs text-[var(--muted)]">
+                    {poll.permite_multipla ? "Permite múltiplas escolhas" : "Uma escolha por participante"}
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    {poll.opcoes.map((option) => (
+                      <div
+                        key={option.id_opcao}
+                        className="rounded-[10px] border border-[var(--border)] px-2.5 py-2 text-sm text-[var(--text)]"
+                      >
+                        {option.descricao_opcao}
+                      </div>
+                    ))}
+                  </div>
+                </Card>
+              ))}
+            </Section>
+          )}
+
+          {tab === "despesas" && (
+            <Section
+              actionLabel="+ Adicionar"
+              onAction={() => {
+                setEditingExpense(null);
+                setExpenseModalOpen(true);
+              }}
+              gridClassName="grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
+              empty={
+                expenses.length === 0 && (
+                  <EmptyState
+                    title="Sem despesas"
+                    description="Registre a primeira despesa da viagem."
+                    action={<Button onClick={() => setExpenseModalOpen(true)}>Adicionar despesa</Button>}
+                  />
+                )
+              }
+            >
+              {expenses.map((expense) => (
+                <ExpenseCard
+                  key={expense.id_despesa}
+                  expense={expense}
+                  onEdit={(selectedExpense) => {
+                    setEditingExpense(selectedExpense);
+                    setExpenseModalOpen(true);
+                  }}
                 />
-              )
-            }
-          >
-            {expenses.map((expense) => (
-              <ExpenseCard
-                key={expense.id_despesa}
-                expense={expense}
-                onEdit={(selectedExpense) => {
-                  setEditingExpense(selectedExpense);
-                  setExpenseModalOpen(true);
-                }}
-              />
-            ))}
-          </Section>
-        )}
-      </div>
+              ))}
+            </Section>
+          )}
+        </div>
+      </main>
 
       <TripModal
         open={tripModalOpen}
@@ -366,21 +365,10 @@ export default function TripDetailsPage() {
 function BackButton({ onClick }) {
   return (
     <button
+      type="button"
       onClick={onClick}
       aria-label="Voltar"
-      style={{
-        width: 36,
-        height: 36,
-        borderRadius: 10,
-        border: "1px solid var(--border)",
-        background: "var(--surface)",
-        cursor: "pointer",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: "var(--text)",
-        fontSize: 16,
-      }}
+      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--surface)] text-base text-[var(--text)] transition-colors hover:border-[#cbd5e1] hover:bg-[#f9fafb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/35"
     >
       ←
     </button>
@@ -389,26 +377,14 @@ function BackButton({ onClick }) {
 
 function Summary({ label, value, strong }) {
   return (
-    <div
-      style={{
-        background: "var(--surface)",
-        border: "1px solid var(--border)",
-        borderRadius: 12,
-        padding: "10px 12px",
-        textAlign: "left",
-      }}
-    >
-      <div style={{ fontSize: 11, color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-left md:rounded-2xl md:px-5 md:py-4">
+      <div className="truncate text-[11px] uppercase tracking-[0.04em] text-[var(--muted)] md:text-xs">
         {label}
       </div>
       <div
-        style={{
-          fontSize: strong ? 15 : 17,
-          fontWeight: 700,
-          marginTop: 4,
-          letterSpacing: "-0.01em",
-          color: "var(--text)",
-        }}
+        className={`mt-1 truncate font-bold tracking-[-0.01em] text-[var(--text)] ${
+          strong ? "text-[15px] md:text-xl" : "text-[17px] md:text-2xl"
+        }`}
       >
         {value}
       </div>
@@ -416,17 +392,17 @@ function Summary({ label, value, strong }) {
   );
 }
 
-function Section({ children, empty, actionLabel, onAction }) {
+function Section({ children, empty, actionLabel, onAction, gridClassName = "grid-cols-1 md:grid-cols-2" }) {
   return empty ? (
     empty
   ) : (
     <>
-      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 10 }}>
+      <div className="mb-2.5 flex justify-end md:mb-4">
         <Button size="sm" onClick={onAction}>
           {actionLabel}
         </Button>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>{children}</div>
+      <div className={`grid gap-2.5 md:gap-4 ${gridClassName}`}>{children}</div>
     </>
   );
 }
@@ -489,21 +465,23 @@ function ParticipantModal({ open, onClose, onSubmit }) {
           onSubmit(form);
         }}
       >
-        <Input
-          label="E-mail do participante"
-          type="email"
-          value={form.email_usuario}
-          onChange={(event) => setForm((current) => ({ ...current, email_usuario: event.target.value }))}
-          required
-        />
-        <Select
-          label="Função"
-          value={form.funcao_participante}
-          onChange={(event) => setForm((current) => ({ ...current, funcao_participante: event.target.value }))}
-        >
-          <option value="Participante">Participante</option>
-          <option value="Organizador">Organizador</option>
-        </Select>
+        <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-3">
+          <Input
+            label="E-mail do participante"
+            type="email"
+            value={form.email_usuario}
+            onChange={(event) => setForm((current) => ({ ...current, email_usuario: event.target.value }))}
+            required
+          />
+          <Select
+            label="Função"
+            value={form.funcao_participante}
+            onChange={(event) => setForm((current) => ({ ...current, funcao_participante: event.target.value }))}
+          >
+            <option value="Participante">Participante</option>
+            <option value="Organizador">Organizador</option>
+          </Select>
+        </div>
         <Actions onCancel={onClose} />
       </form>
     </Modal>
@@ -537,41 +515,46 @@ function PollModal({ open, onClose, onSubmit }) {
           onSubmit({ ...form, opcoes: form.opcoes.filter((item) => item.trim()) });
         }}
       >
-        <Input
-          label="Tipo da votação"
-          value={form.tipo_votacao}
-          onChange={(event) => setForm((current) => ({ ...current, tipo_votacao: event.target.value }))}
-          required
-        />
-        <Input
-          label="Prazo"
-          type="datetime-local"
-          value={form.prazo_votacao}
-          onChange={(event) => setForm((current) => ({ ...current, prazo_votacao: event.target.value }))}
-          required
-        />
-        <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, fontSize: 14 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-3">
+          <Input
+            label="Tipo da votação"
+            value={form.tipo_votacao}
+            onChange={(event) => setForm((current) => ({ ...current, tipo_votacao: event.target.value }))}
+            required
+          />
+          <Input
+            label="Prazo"
+            type="datetime-local"
+            value={form.prazo_votacao}
+            onChange={(event) => setForm((current) => ({ ...current, prazo_votacao: event.target.value }))}
+            required
+          />
+        </div>
+        <label className="mb-3 flex cursor-pointer items-center gap-2 text-sm text-[var(--text)]">
           <input
             type="checkbox"
             checked={form.permite_multipla}
             onChange={(event) => setForm((current) => ({ ...current, permite_multipla: event.target.checked }))}
+            className="h-4 w-4 accent-[var(--primary)]"
           />
           Permitir múltiplas escolhas
         </label>
-        {form.opcoes.map((opcao, index) => (
-          <Input
-            key={index}
-            label={`Opção ${index + 1}`}
-            value={opcao}
-            onChange={(event) =>
-              setForm((current) => ({
-                ...current,
-                opcoes: current.opcoes.map((item, itemIndex) => (itemIndex === index ? event.target.value : item)),
-              }))
-            }
-            required={index < 2}
-          />
-        ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-3">
+          {form.opcoes.map((opcao, index) => (
+            <Input
+              key={index}
+              label={`Opção ${index + 1}`}
+              value={opcao}
+              onChange={(event) =>
+                setForm((current) => ({
+                  ...current,
+                  opcoes: current.opcoes.map((item, itemIndex) => (itemIndex === index ? event.target.value : item)),
+                }))
+              }
+              required={index < 2}
+            />
+          ))}
+        </div>
         <Button
           type="button"
           variant="ghost"
@@ -589,8 +572,8 @@ function PollModal({ open, onClose, onSubmit }) {
 function SummaryModal({ open, onClose, onFinalize, summary, trip }) {
   return (
     <Modal open={open} onClose={onClose} title={trip?.status === "Finalizada" ? "Resumo final" : "Encerrar viagem"}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>
+      <div className="flex flex-col gap-2.5">
+        <div className="text-[13px] leading-relaxed text-[var(--muted)]">
           {trip?.status === "Finalizada"
             ? "Esta viagem já está finalizada. Abaixo está o resumo financeiro final."
             : "Confira o saldo por participante antes de marcar a viagem como finalizada."}
@@ -600,19 +583,19 @@ function SummaryModal({ open, onClose, onFinalize, summary, trip }) {
           <EmptyState title="Sem resumo disponível" description="Cadastre despesas para gerar o fechamento financeiro." />
         ) : (
           summary.map((item) => (
-            <Card key={item.nome_usuario} style={{ padding: 12 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", gap: 10, marginBottom: 6 }}>
+            <Card key={item.nome_usuario} className="p-3">
+              <div className="mb-1.5 flex justify-between gap-2.5">
                 <strong>{item.nome_usuario}</strong>
                 <span>{formatCurrency(item.total_pago)}</span>
               </div>
-              <div style={{ fontSize: 12, color: item.diferenca >= 0 ? "#166534" : "#991b1b" }}>
+              <div className={`text-xs ${item.diferenca >= 0 ? "text-[#166534]" : "text-[#991b1b]"}`}>
                 {item.diferenca >= 0 ? "Recebe" : "Paga"} {formatCurrency(Math.abs(item.diferenca))}
               </div>
             </Card>
           ))
         )}
 
-        <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+        <div className="mt-2 flex gap-2">
           <Button variant="secondary" fullWidth onClick={onClose}>
             Fechar
           </Button>
@@ -681,22 +664,24 @@ function ExpenseModal({ open, onClose, onSubmit, categories, initialValues }) {
             </option>
           ))}
         </Select>
-        <Input
-          label="Valor (R$)"
-          type="number"
-          step="0.01"
-          min="0"
-          value={form.valor_despesa}
-          onChange={(event) => setForm((current) => ({ ...current, valor_despesa: event.target.value }))}
-          required
-        />
-        <Input
-          label="Data"
-          type="date"
-          value={form.data_despesa}
-          onChange={(event) => setForm((current) => ({ ...current, data_despesa: event.target.value }))}
-          required
-        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-3">
+          <Input
+            label="Valor (R$)"
+            type="number"
+            step="0.01"
+            min="0"
+            value={form.valor_despesa}
+            onChange={(event) => setForm((current) => ({ ...current, valor_despesa: event.target.value }))}
+            required
+          />
+          <Input
+            label="Data"
+            type="date"
+            value={form.data_despesa}
+            onChange={(event) => setForm((current) => ({ ...current, data_despesa: event.target.value }))}
+            required
+          />
+        </div>
         <Actions onCancel={onClose} />
       </form>
     </Modal>
@@ -705,7 +690,7 @@ function ExpenseModal({ open, onClose, onSubmit, categories, initialValues }) {
 
 function Actions({ onCancel }) {
   return (
-    <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+    <div className="mt-2 flex gap-2">
       <Button variant="secondary" fullWidth onClick={onCancel}>
         Cancelar
       </Button>
