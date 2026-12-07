@@ -5,7 +5,10 @@ export const Route = createFileRoute("/contato")({
   head: () => ({
     meta: [
       { title: "Contato - Collab Travel" },
-      { name: "description", content: "Envie problemas, duvidas e sugestoes para o desenvolvedor." },
+      {
+        name: "description",
+        content: "Envie problemas, duvidas e sugestoes para o desenvolvedor.",
+      },
     ],
   }),
   component: ContactPage,

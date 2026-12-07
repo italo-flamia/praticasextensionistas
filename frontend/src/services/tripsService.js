@@ -9,7 +9,10 @@ function toMoney(value) {
 async function getTripExpensesTotal(idViagem) {
   try {
     const expenses = await apiRequest(`/api/viagens/${idViagem}/despesas`);
-    const totalEmCentavos = expenses.reduce((acc, item) => acc + Math.round(Number(item.valor_despesa || 0) * 100), 0);
+    const totalEmCentavos = expenses.reduce(
+      (acc, item) => acc + Math.round(Number(item.valor_despesa || 0) * 100),
+      0,
+    );
     return toMoney(totalEmCentavos / 100);
   } catch {
     return 0;

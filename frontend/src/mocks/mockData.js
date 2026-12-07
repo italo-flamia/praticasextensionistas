@@ -58,16 +58,29 @@ export const seedPolls = [
 ];
 
 export const seedOptions = [
-  { id_opcao: "o1", id_votacao: "vt1", descricao_opcao: "Praia dos Ingleses", opcao_vencedora: false },
-  { id_opcao: "o2", id_votacao: "vt1", descricao_opcao: "Lagoa da Conceição", opcao_vencedora: false },
+  {
+    id_opcao: "o1",
+    id_votacao: "vt1",
+    descricao_opcao: "Praia dos Ingleses",
+    opcao_vencedora: false,
+  },
+  {
+    id_opcao: "o2",
+    id_votacao: "vt1",
+    descricao_opcao: "Lagoa da Conceição",
+    opcao_vencedora: false,
+  },
   { id_opcao: "o3", id_votacao: "vt2", descricao_opcao: "Trilha", opcao_vencedora: false },
-  { id_opcao: "o4", id_votacao: "vt2", descricao_opcao: "Passeio de barco", opcao_vencedora: false },
+  {
+    id_opcao: "o4",
+    id_votacao: "vt2",
+    descricao_opcao: "Passeio de barco",
+    opcao_vencedora: false,
+  },
   { id_opcao: "o5", id_votacao: "vt2", descricao_opcao: "Sandboard", opcao_vencedora: false },
 ];
 
-export const seedVotes = [
-  { id_voto: "vo1", id_opcao: "o1", id_participante: "p2" },
-];
+export const seedVotes = [{ id_voto: "vo1", id_opcao: "o1", id_participante: "p2" }];
 
 export const seedExpenses = [
   {

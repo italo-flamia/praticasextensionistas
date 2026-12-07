@@ -4,13 +4,12 @@ import BottomNav from "./BottomNav";
 
 export default function MobileOnlyLayout({ children }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const [wide, setWide] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth > 500 : false,
-  );
+  const [wide, setWide] = useState(false);
   const showBottomNav = pathname !== "/auth";
 
   useEffect(() => {
     const handler = () => setWide(window.innerWidth > 500);
+    handler();
     window.addEventListener("resize", handler);
     return () => window.removeEventListener("resize", handler);
   }, []);

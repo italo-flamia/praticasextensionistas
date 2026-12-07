@@ -1,6 +1,11 @@
-export const API_BASE_URL =
-  (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_API_URL) ||
-  "http://localhost:3001";
+const rawApiUrl =
+  typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_API_URL
+    ? String(import.meta.env.VITE_API_URL)
+        .trim()
+        .replace(/\/+$/, "")
+    : "";
+
+export const API_BASE_URL = rawApiUrl || "http://localhost:3001";
 
 const SESSION_KEY = "collab_travel_session_v2";
 
@@ -55,12 +60,18 @@ function getErrorMessage(payload, fallback) {
 }
 
 export async function apiRequest(path, options = {}) {
-  const { method = "GET", body, token = getAuthToken(), contentType = "application/json" } = options;
+  const {
+    method = "GET",
+    body,
+    token = getAuthToken(),
+    contentType = "application/json",
+  } = options;
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
     headers: buildHeaders(token, contentType),
-    body: body == null ? undefined : contentType === "application/json" ? JSON.stringify(body) : body,
+    body:
+      body == null ? undefined : contentType === "application/json" ? JSON.stringify(body) : body,
   });
 
   const payload = await parseResponse(response);

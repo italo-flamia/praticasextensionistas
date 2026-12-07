@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Send, Copy, CheckCircle2 } from "lucide-react";
 import MobileOnlyLayout from "@/components/MobileOnlyLayout";
@@ -13,16 +13,25 @@ const STORAGE_KEY = "collab_travel_contact_reports_v1";
 
 export default function ContactPage() {
   const navigate = useNavigate();
-  const user = getCurrentUser();
   const [form, setForm] = useState({
-    nome: user?.nome_usuario || "",
-    email: user?.email_usuario || "",
+    nome: "",
+    email: "",
     mensagem: "",
   });
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const user = getCurrentUser();
+    if (!user) return;
+    setForm((current) => ({
+      ...current,
+      nome: current.nome || user.nome_usuario || "",
+      email: current.email || user.email_usuario || "",
+    }));
+  }, []);
 
   const set = (key) => (event) => {
     setSent(false);

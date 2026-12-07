@@ -7,6 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import type { ErrorComponentProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
@@ -33,7 +34,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -74,14 +75,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Collab Travel - Organize viagens em grupo" },
-      { name: "description", content: "Organize viagens em grupo de forma simples: auth, viagens e despesas em um so lugar." },
+      {
+        name: "description",
+        content:
+          "Organize viagens em grupo de forma simples: auth, viagens e despesas em um so lugar.",
+      },
       { name: "author", content: "Collab Travel" },
       { property: "og:title", content: "Collab Travel - Organize viagens em grupo" },
-      { property: "og:description", content: "Organize viagens em grupo de forma simples: auth, viagens e despesas em um so lugar." },
+      {
+        property: "og:description",
+        content:
+          "Organize viagens em grupo de forma simples: auth, viagens e despesas em um so lugar.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Collab Travel - Organize viagens em grupo" },
-      { name: "twitter:description", content: "Organize viagens em grupo de forma simples: auth, viagens e despesas em um so lugar." },
+      {
+        name: "twitter:description",
+        content:
+          "Organize viagens em grupo de forma simples: auth, viagens e despesas em um so lugar.",
+      },
     ],
     links: [
       {
