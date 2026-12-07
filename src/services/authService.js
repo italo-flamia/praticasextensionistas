@@ -33,6 +33,9 @@ const logarUsuario = async (email, senha) => {
   }
 
   // 3. gera token
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET não configurado no servidor')
+  }
   const token = jsonwebtoken.sign({ id: usuario.id_usuario }, process.env.JWT_SECRET, { expiresIn: '1d' })
 
   return token

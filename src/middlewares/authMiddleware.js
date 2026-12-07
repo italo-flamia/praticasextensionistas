@@ -7,7 +7,14 @@ function autenticarToken(req, res, next) {
     return res.status(401).json({ erro: 'Token não fornecido' });
   }
 
-  const token = authHeader.split(' ')[1];
+  const [scheme, token] = authHeader.split(' ');
+  if (!/^Bearer$/i.test(scheme) || !token) {
+    return res.status(401).json({ erro: 'Token não fornecido' });
+  }
+
+  if (!process.env.JWT_SECRET) {
+    return res.status(500).json({ erro: 'JWT_SECRET não configurado no servidor' });
+  }
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
